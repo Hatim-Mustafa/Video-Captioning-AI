@@ -2,10 +2,10 @@
   {
     "task_id": "v1",
     "captions": {
-      "formal": "A woman in a modern office focuses on her work while typing at her desk computer, intermittently looking at the screen and keyboard.",
-      "sarcastic": "She\u2019s absolutely captivated by the back-and-forth spectacle of screen, then keyboard, then screen again\u2014truly edge-of-your-seat stuff.",
-      "humorous_tech": "Caught in an infinite loop of typing and checking, she\u2019s debugging her focus as much as her code.",
-      "humorous_non_tech": "She stares at the screen hoping the words will write themselves, then reminds the keyboard it actually has a job to do."
+      "formal": "A young woman with her hair in a high bun, wearing a light-colored jacket over an orange top, works on a silver laptop at a white desk in a modern open-plan office.",
+      "sarcastic": "Nothing says 'peak productivity' like staring intently at a laptop in a sea of identical white desks.",
+      "humorous_tech": "She's not working; she's just waiting for the npm install to finish.",
+      "humorous_non_tech": "She's definitely drafting a strongly worded email about the office thermostat."
     }
   }
 ]
