@@ -1,4 +1,4 @@
-from vid_analyzer import main as analyze_videos
+from analyzer_v2 import main as analyze_videos
 
 
 def main() -> None:

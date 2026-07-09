@@ -2,10 +2,19 @@
   {
     "task_id": "v1",
     "captions": {
-      "formal": "A young woman with her hair in a high bun, wearing a light-colored jacket over an orange top, works on a silver laptop at a white desk in a modern open-plan office.",
-      "sarcastic": "Nothing says 'peak productivity' like staring intently at a laptop in a sea of identical white desks.",
-      "humorous_tech": "She's not working; she's just waiting for the npm install to finish.",
-      "humorous_non_tech": "She's definitely drafting a strongly worded email about the office thermostat."
+      "formal": "A woman in a modern office setting concentrates on her work at a desktop computer, typing and reacting to the content on the monitor.",
+      "sarcastic": "So focused on her screen, you'd think the pixels were personally delivering life-changing news, but it's probably just another spreadsheet.",
+      "humorous_tech": "With the intensity of someone debugging production on a Friday, she stares down the monitor, earbuds in to drown out the impending system failure.",
+      "humorous_non_tech": "This is the face of someone who just remembered they left the oven on, but is trying to decide if the report on screen is more important."
+    }
+  },
+  {
+    "task_id": "v2",
+    "captions": {
+      "formal": "A ginger kitten traverses a shaded, sun-dappled outdoor environment, approaching the camera with an upright tail.",
+      "sarcastic": "In a groundbreaking exploration of a dirt patch, a fluffy kitten strides boldly into a sunbeam, truly redefining the boundaries of adventure.",
+      "humorous_tech": "This kitten is executing a sunbeam migration protocol, approaching the viewer with its tail pointer held high for maximum balance and cuteness latency.",
+      "humorous_non_tech": "A tiny ginger fluffball decides the sunny spot is worth the trek, strutting over with the confidence of someone who pays no rent."
     }
   }
 ]
