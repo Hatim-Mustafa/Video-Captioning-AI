@@ -2,19 +2,19 @@
   {
     "task_id": "v1",
     "captions": {
-      "formal": "A woman in a modern office setting concentrates on her work at a desktop computer, typing and reacting to the content on the monitor.",
-      "sarcastic": "So focused on her screen, you'd think the pixels were personally delivering life-changing news, but it's probably just another spreadsheet.",
-      "humorous_tech": "With the intensity of someone debugging production on a Friday, she stares down the monitor, earbuds in to drown out the impending system failure.",
-      "humorous_non_tech": "This is the face of someone who just remembered they left the oven on, but is trying to decide if the report on screen is more important."
+      "formal": "An African American woman in an orange top and light jacket concentrates on her desktop computer in a modern office.",
+      "sarcastic": "Nothing captures the thrill of corporate life quite like staring intently at a screen while wondering if the spreadsheet will ever end.",
+      "humorous_tech": "She hopes the bug isn't in production again, because the real 'deployment' was her patience.",
+      "humorous_non_tech": "That moment when your computer screen presents a plot twist you definitely didn't see coming before lunch."
     }
   },
   {
     "task_id": "v2",
     "captions": {
-      "formal": "A ginger kitten traverses a shaded, sun-dappled outdoor environment, approaching the camera with an upright tail.",
-      "sarcastic": "In a groundbreaking exploration of a dirt patch, a fluffy kitten strides boldly into a sunbeam, truly redefining the boundaries of adventure.",
-      "humorous_tech": "This kitten is executing a sunbeam migration protocol, approaching the viewer with its tail pointer held high for maximum balance and cuteness latency.",
-      "humorous_non_tech": "A tiny ginger fluffball decides the sunny spot is worth the trek, strutting over with the confidence of someone who pays no rent."
+      "formal": "An orange tabby kitten stands and walks forward across sun-dappled dirt under the shade of trees, its tail raised as it approaches the camera.",
+      "sarcastic": "Absolutely shocking footage: a small fluffy kitten stands up, walks forward, and approaches the camera with its tail up, as if that hasn't been seen a million times before.",
+      "humorous_tech": "Kitten.exe initializes: loads standing module, executes forward.walk with tail up flag, and deploys direct gaze protocol at the camera endpoint.",
+      "humorous_non_tech": "Tiny orange fluffball decides the dirt wasn't close enough and struts right up to the camera like it owns the place, tail antenna fully deployed."
     }
   }
 ]

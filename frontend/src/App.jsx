@@ -11,6 +11,7 @@ export default function CaptionDeck() {
   const [videoUrl, setVideoUrl] = useState('');
   const [selectedStyles, setSelectedStyles] = useState([]);
   const [results, setResults] = useState(null);
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [copiedId, setCopiedId] = useState(null);
   const [elapsed, setElapsed] = useState(0);
@@ -39,22 +40,39 @@ export default function CaptionDeck() {
     return `${mm}:${ss}:${ff}`;
   };
 
+  const normalizeVideoUrl = (value) => value.replace(/\s+/g, '');
+
   const handleGenerate = async () => {
     setLoading(true);
     setResults(null);
-    // This is where you call your backend endpoint
-    // Example: await fetch('/api/process', { method: 'POST', body: JSON.stringify(...) })
-    console.log('Sending to backend:', { videoUrl, selectedStyles });
+    setError('');
 
-    setTimeout(() => {
-      setResults({
-        formal: 'An urban boulevard in autumn featuring golden trees and city traffic.',
-        sarcastic: 'Just another day of people sitting in traffic looking at pretty leaves.',
-        humorous_tech: 'O(n) complexity traffic jam detected; optimizing leaf-peeping latency.',
-        humorous_non_tech: 'Trees are turning gold, but my commute is still stuck in grey.',
+    const normalizedVideoUrl = normalizeVideoUrl(videoUrl);
+
+    try {
+      const response = await fetch('/api/captions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          video_url: normalizedVideoUrl,
+          styles: selectedStyles,
+        }),
       });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data?.detail || 'Caption generation failed.');
+      }
+
+      setResults(data.captions || {});
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Caption generation failed.');
+    } finally {
       setLoading(false);
-    }, 2000);
+    }
   };
 
   const handleCopy = async (id, text) => {
@@ -67,7 +85,7 @@ export default function CaptionDeck() {
     }
   };
 
-  const canGenerate = videoUrl.trim().length > 0 && selectedStyles.length > 0 && !loading;
+  const canGenerate = normalizeVideoUrl(videoUrl).length > 0 && selectedStyles.length > 0 && !loading;
   const styleLabel = (id) => STYLES.find((s) => s.id === id)?.label || id;
 
   return (
@@ -343,6 +361,17 @@ export default function CaptionDeck() {
           font-family: 'IBM Plex Mono', monospace;
         }
 
+        .error-state {
+          margin-top: 14px;
+          border: 1px solid rgba(235, 87, 87, 0.35);
+          background: rgba(235, 87, 87, 0.1);
+          color: #ffb4b4;
+          padding: 12px 14px;
+          border-radius: 8px;
+          font-size: 12.5px;
+          line-height: 1.5;
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .tally-dot.live, .scan-line.active { animation: none; opacity: 0.9; }
         }
@@ -433,6 +462,8 @@ export default function CaptionDeck() {
         {!results && !loading && (
           <div className="empty-state">No tracks generated yet — pick a style and press play.</div>
         )}
+
+        {error && !loading && <div className="error-state">{error}</div>}
       </div>
     </div>
   );

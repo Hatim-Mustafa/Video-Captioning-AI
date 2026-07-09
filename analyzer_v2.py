@@ -6,11 +6,12 @@ import subprocess
 import tempfile
 import time
 from typing import List
-
+from pathlib import Path
 from openai import OpenAI
 
 # Configuration Constants
 VLM_MODEL = "accounts/fireworks/models/qwen3p7-plus"
+TEXT_MODEL = "accounts/fireworks/models/deepseek-v4-pro"
 FIREWORKS_BASE_URL = "https://api.fireworks.ai/inference/v1"
 
 # Optimize: Reduce frames for faster processing
