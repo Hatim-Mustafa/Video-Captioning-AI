@@ -4,14 +4,13 @@ import json
 import os
 import subprocess
 import tempfile
-from pathlib import Path
 import time
 from typing import List
 
 from openai import OpenAI
 
+# Configuration Constants
 VLM_MODEL = "accounts/fireworks/models/qwen3p7-plus"
-TEXT_MODEL = "accounts/fireworks/models/deepseek-v4-pro"
 FIREWORKS_BASE_URL = "https://api.fireworks.ai/inference/v1"
 
 # Optimize: Reduce frames for faster processing
@@ -19,6 +18,7 @@ MAX_FRAMES = 10  # Reduced from 10 to 6
 FRAME_RESOLUTION = "320:-2"  # Reduced from 448 to 320
 
 def build_client() -> OpenAI:
+    """Handles secure API key extraction and builds the client."""
     encoded_key = os.environ.get("ENCODED_API_KEY")
     raw_key = os.environ.get("FIREWORKS_API_KEY") or os.environ.get("OPENAI_API_KEY")
 
@@ -30,13 +30,14 @@ def build_client() -> OpenAI:
     elif raw_key:
         api_key = raw_key
     else:
-        raise RuntimeError("Set ENCODED_API_KEY or FIREWORKS_API_KEY before running the container.")
+        raise RuntimeError("Set ENCODED_API_KEY or FIREWORKS_API_KEY before running the script.")
 
     return OpenAI(api_key=api_key, base_url=FIREWORKS_BASE_URL)
 
 _client: OpenAI | None = None
 
 def get_client() -> OpenAI:
+    """Singleton pattern to reuse the network connection across multiple worker threads."""
     global _client
     if _client is None:
         _client = build_client()
