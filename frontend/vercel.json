@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://caption-generator-ee9de7a2515e.herokuapp.com/api/:path*"
+    }
+  ]
+}
