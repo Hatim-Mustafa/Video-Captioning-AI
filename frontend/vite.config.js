@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
+        target: 'https://caption-generator-ee9de7a2515e.herokuapp.com/',
         changeOrigin: true,
       },
     },
