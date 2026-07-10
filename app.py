@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from analyzer_v2 import (
+from analyzer_v3 import (
     build_fallback_caption,
     describe_video,
     extract_frames_smart,

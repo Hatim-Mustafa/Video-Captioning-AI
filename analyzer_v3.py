@@ -15,8 +15,11 @@ FIREWORKS_BASE_URL = "https://api.fireworks.ai/inference/v1"
 
 def build_client() -> OpenAI:
     encoded_key = os.environ.get("ENCODED_API_KEY")
+    if not encoded_key:
+        raise RuntimeError("Set ENCODED_API_KEY before running the backend.")
+
     api_key = base64.b64decode(encoded_key).decode("utf-8")
-    
+
     return OpenAI(api_key=api_key, base_url=FIREWORKS_BASE_URL)
 
 
@@ -29,6 +32,7 @@ def get_client() -> OpenAI:
         _client = build_client()
     return _client
 
+
 def _call_with_retry(fn, *args, retries=2, base_delay=2, **kwargs):
     last_err = None
     for attempt in range(retries + 1):
@@ -37,50 +41,58 @@ def _call_with_retry(fn, *args, retries=2, base_delay=2, **kwargs):
         except Exception as e:
             last_err = e
             if attempt < retries:
-                time.sleep(base_delay * (2 ** attempt))
+                time.sleep(base_delay * (2**attempt))
     raise last_err
+
 
 def extract_frames(url: str, n: int = 6) -> list[str]:
     try:
         # Connects to the URL and pulls only the metadata index header
         vr = VideoReader(url, ctx=cpu(0))
         total_frames = len(vr)
-        
+
         # Calculate evenly spaced indices
         step = max(1, total_frames // n)
         frame_indices = [i * step for i in range(n)]
-        
+
         # Batch request: Fetches only the bytes needed for these specific frames
         # Handed back immediately as an in-memory NumPy RGB array
         frames = vr.get_batch(frame_indices).asnumpy()
-        
+
     except Exception as e:
         print(f"❌ Decord stream failed: {e}")
         return None
-    
+
     vlm_payload_images = []
     for frame in frames:
         # Decord extracts RGB. Convert to BGR so OpenCV can encode it correctly
         frame_bgr = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
-        
+
         # OPTIONAL SPEED BOOST: Downscale frames to 720p or 512p if VLM allows.
         # It shrinks network payload size to the VLM endpoint significantly!
         # frame_bgr = cv2.resize(frame_bgr, (640, 360))
-        
+
         # Encode natively to JPG inside RAM (No files written to your SSD)
-        _, buffer = cv2.imencode('.jpg', frame_bgr)
-        b64_image = base64.b64encode(buffer).decode('utf-8')
+        _, buffer = cv2.imencode(".jpg", frame_bgr)
+        b64_image = base64.b64encode(buffer).decode("utf-8")
         vlm_payload_images.append(b64_image)
     return vlm_payload_images
+
+
+def extract_frames_smart(url: str, n: int = 6) -> list[str]:
+    return extract_frames(url, n)
+
 
 def describe_video(encoded_frames: list[str]) -> str:
     content = []
 
     for frame in encoded_frames:
-        content.append({
-            "type": "image_url",
-            "image_url": {"url": f"data:image/jpeg;base64,{frame}"}
-        })
+        content.append(
+            {
+                "type": "image_url",
+                "image_url": {"url": f"data:image/jpeg;base64,{frame}"},
+            }
+        )
     content.append(
         {
             "type": "text",
@@ -145,10 +157,10 @@ def main() -> None:
     start_time = time.perf_counter()
 
     input_path = "/input/tasks.json"
-    
+
     if not os.path.exists(input_path):
         input_path = "input/tasks.json"
-    
+
     with open(input_path, "r", encoding="utf-8") as file_handle:
         tasks = json.load(file_handle)
 
@@ -157,7 +169,7 @@ def main() -> None:
     for task in tasks:
         task_id = task["task_id"]
         styles = task["styles"]
-        try:    
+        try:
             frames = extract_frames(task["video_url"])
             print(f"Extracted {len(frames)} frames for task {task_id}")
             description = describe_video(frames)
@@ -184,13 +196,13 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
 
     output_path = "/output/results.json"
-    
+
     if not os.path.exists(output_path):
         output_path = "output/results.json"
 
     with open(output_path, "w", encoding="utf-8") as file_handle:
         json.dump(results, file_handle, indent=2)
-    
+
     end_time = time.perf_counter()
     execution_time = end_time - start_time
     print(f"Execution time: {execution_time} seconds")
